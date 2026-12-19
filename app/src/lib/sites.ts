@@ -47,13 +47,13 @@ export function normalisePhone(p: string): string | null {
 
 const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 
-export function parseRequest(f: FormData): { ok: true; req: Omit<Request, "id" | "createdAt" | "status"> } | { ok: false; error: string } {
+export function parseRequest(f: FormData): { ok: true; req: Omit<Request, "id" | "createdAt" | "status"> } | { ok: false; error: "template" | "name" | "phone" } {
   const template = String(f.get("template"));
-  if (!isTemplate(template)) return { ok: false, error: "Model ma kaynch." };
+  if (!isTemplate(template)) return { ok: false, error: "template" };
   const name = clean(f.get("name"), 60);
-  if (!name) return { ok: false, error: "Kteb smiya dyal l-business." };
+  if (!name) return { ok: false, error: "name" };
   const phone = normalisePhone(String(f.get("phone") ?? ""));
-  if (!phone) return { ok: false, error: "Numéro ma s7i7ch (ex: 0612345678)." };
+  if (!phone) return { ok: false, error: "phone" };
   const services = clean(f.get("services"), 600).split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 8);
   return { ok: true, req: { template, name, phone, services,
     tagline: clean(f.get("tagline"), 120), about: clean(f.get("about"), 800), address: clean(f.get("address"), 160) } };

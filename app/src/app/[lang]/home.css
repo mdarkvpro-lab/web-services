@@ -72,7 +72,7 @@
 .hm .wk:hover { border-color: hsl(210 100% 60% / .6); transform: translateY(-2px); }
 .hm .shots { position: relative; }
 .hm .shots img { width: 100%; height: auto; display: block; border-radius: 12px; }
-.hm .shots img.tel { position: absolute; right: 14px; bottom: -18px; width: 22%; border-radius: 14px; border: 3px solid hsl(210 15% 7%); box-shadow: 0 12px 30px hsl(210 40% 2% / .6); }
+.hm .shots img.tel { position: absolute; inset-inline-end: 14px; bottom: -18px; width: 22%; border-radius: 14px; border: 3px solid hsl(210 15% 7%); box-shadow: 0 12px 30px hsl(210 40% 2% / .6); }
 .hm .wk .meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 18px 8px 4px; }
 .hm .wk .meta b { display: block; font-size: 20px; letter-spacing: -.01em; }
 .hm .wk .meta span { font-size: 15px; color: hsl(210 8% 66%); }
@@ -80,3 +80,41 @@
 .hm .wk ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 8px 8px; margin: 0; }
 .hm .wk li { font-size: 14px; font-weight: 500; color: hsl(210 10% 82%); background: hsl(210 15% 100% / .07); border-radius: 999px; padding: 5px 11px; }
 .hm .wk.big .meta { padding-top: 34px; }
+/* Shared chrome */
+.hm nav.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.hm nav.top .logo { color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -.02em; font-size: 18px; white-space: nowrap; }
+.hm nav.top .links { display: flex; gap: 22px; font-size: 15px; } .hm nav.top .links a { color: hsl(210 8% 72%); text-decoration: none; white-space: nowrap; }
+.hm nav.top .links a:hover { color: #fff; }
+.hm nav.top .right { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 900px) { .hm nav.top .links { display: none; } }
+@media (max-width: 420px) { .hm nav.top .right .btn { display: none; } }
+.hm .lang { display: flex; gap: 2px; background: hsl(210 15% 100% / .07); border-radius: 999px; padding: 3px; }
+.hm .lang a { color: hsl(210 8% 75%); text-decoration: none; font-size: 14px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.hm .lang a.on { background: #fff; color: #000; }
+.hm .foot { border-top: 1px solid hsl(210 15% 100% / .1); padding-block: 34px 44px; display: grid; gap: 18px; justify-items: start; color: hsl(210 8% 60%); font-size: 15px; }
+.hm .foot .links { display: flex; flex-wrap: wrap; gap: 20px; } .hm .foot .links a { color: hsl(210 8% 78%); text-decoration: none; }
+.hm .foot p { margin: 0; }
+/* Badges */
+.hm .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.hm .badge { color: inherit; text-decoration: none; background: hsl(210 15% 7%); border: 1px solid hsl(210 15% 100% / .1); border-radius: 18px; padding: 10px 10px 16px; display: grid; gap: 4px; transition: border-color .2s, transform .2s; }
+.hm .badge:hover { border-color: hsl(210 100% 60% / .6); transform: translateY(-2px); }
+.hm .badge img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 8px; background: #fff; }
+.hm .badge b { padding-inline: 6px; font-size: 17px; letter-spacing: -.01em; }
+.hm .badge span { padding-inline: 6px; font-size: 14px; color: hsl(210 8% 64%); }
+.hm .badge em { padding-inline: 6px; font-style: normal; font-weight: 600; font-size: 15px; color: hsl(210 100% 65%); white-space: nowrap; }
+/* Inner pages */
+.hm .hero.page { padding-block: 10svh 4svh; }
+.hm .story p { font-size: 18px; color: hsl(210 8% 78%); max-width: 40em; line-height: 1.65; margin: 0 0 16px; }
+.hm a.inline { color: hsl(210 100% 65%); font-weight: 600; text-decoration: none; }
+.hm .formpage { padding-block: 8svh 60px; max-width: 620px; }
+.hm .formpage h1 { margin-inline: 0; text-align: start; font-size: clamp(36px, 6vw, 56px); }
+.hm .formpage .lead { margin-inline: 0; }
+.hm .formpage form { display: grid; gap: 16px; }
+.hm .formpage label { display: grid; gap: 7px; font-weight: 600; font-size: 16px; }
+.hm .formpage .hint { font-weight: 400; color: hsl(210 8% 62%); font-size: 15px; }
+.hm .formpage input, .hm .formpage textarea { font: 400 17px inherit; font-family: inherit; color: #fff; background: hsl(210 15% 9%); border: 1px solid hsl(210 15% 100% / .14); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.hm .formpage input:focus, .hm .formpage textarea:focus { border-color: hsl(210 100% 60%); }
+.hm .formpage button { border: 0; cursor: pointer; font-family: inherit; }
+.hm .err { background: hsl(210 60% 20%); color: #fff; padding: 12px 14px; border-radius: 12px; border-inline-start: 4px solid hsl(210 100% 60%); }
+.hm[dir="rtl"] { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+.hm[dir="rtl"] h1, .hm[dir="rtl"] h2 { letter-spacing: 0; }
