@@ -26,3 +26,7 @@ alter table public.requests enable row level security;
 alter table public.error_log enable row level security;
 -- No policies: anon and authenticated roles get nothing. The service role bypasses RLS.
 revoke all on public.requests, public.error_log from anon, authenticated;
+-- The server uses the service role. Grant it explicitly, so this works even when the
+-- project does not expose new tables to the Data API automatically.
+grant select, insert, update, delete on public.requests, public.error_log to service_role;
+grant usage, select on all sequences in schema public to service_role;
