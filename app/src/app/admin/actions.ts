@@ -31,13 +31,13 @@ export async function logout() {
 export async function publish(f: FormData) {
   await requireAdmin();
   try { await (await getStore()).publish(String(f.get("id"))); } catch (e) { await logError("publish", e); }
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function setHidden(f: FormData) {
   await requireAdmin();
   try { await (await getStore()).setHidden(String(f.get("id")), f.get("hidden") === "1"); } catch (e) { await logError("hide", e); }
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 export async function save(f: FormData) {

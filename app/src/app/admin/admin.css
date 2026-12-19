@@ -26,3 +26,33 @@
 .adm .errs li { background: hsl(210 15% 7%); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
 .adm select { font: inherit; color: #fff; background: hsl(210 15% 9%); border: 1px solid hsl(210 15% 100% / .14); border-radius: 12px; padding: 12px 14px; }
 .adm .okmsg { background: hsl(210 100% 100% / .92); color: #000; padding: 10px 14px; border-radius: 12px; font-weight: 600; }
+/* Dashboard */
+.adm .tabs { display: flex; gap: 22px; border-bottom: 1px solid hsl(210 15% 100% / .1); margin: 20px 0 26px; }
+.adm .tabs a { color: hsl(210 8% 66%); text-decoration: none; font-weight: 600; font-size: 16px; padding-bottom: 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.adm .tabs a.on { color: #fff; border-color: hsl(210 100% 60%); }
+.adm .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.adm .tile { background: hsl(210 15% 7%); border: 1px solid hsl(210 15% 100% / .1); border-radius: 16px; padding: 18px; display: grid; gap: 4px; }
+.adm .tile span { color: hsl(210 8% 66%); font-size: 15px; font-weight: 500; }
+.adm .tile b { font-size: 40px; letter-spacing: -.03em; line-height: 1.1; font-feature-settings: "zero", "tnum"; }
+.adm .tile em { font-style: normal; color: hsl(210 8% 62%); font-size: 14px; }
+.adm .tile.hl { border-color: hsl(210 100% 60% / .55); } .adm .tile.hl b { color: hsl(210 100% 65%); }
+.adm .panel2 { background: hsl(210 15% 7%); border: 1px solid hsl(210 15% 100% / .1); border-radius: 16px; padding: 18px 20px; margin-top: 12px; }
+.adm .panel2 h2.small { margin: 0 0 16px; font-size: 17px; }
+.adm .bars { height: 160px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; align-items: end; border-bottom: 1px solid hsl(210 15% 100% / .14); }
+.adm .bars .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline-offset: 2px; }
+.adm .bars .bf { width: min(70%, 22px); min-height: 0; background: #3399ff; border-radius: 4px 4px 0 0; }
+.adm .bars .col:hover .bf, .adm .bars .col:focus-visible .bf { background: hsl(210 100% 70%); }
+.adm .bars .tip { display: none; position: absolute; bottom: calc(100% + 6px); white-space: nowrap; background: #fff; color: #000; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 8px; z-index: 1; }
+.adm .bars .col:hover .tip, .adm .bars .col:focus-visible .tip { display: block; }
+.adm .bars .col:first-child .tip { left: 0; } .adm .bars .col:last-child .tip { right: 0; }
+.adm .axis { display: flex; justify-content: space-between; color: hsl(210 8% 60%); font-size: 13px; margin-top: 8px; font-feature-settings: "zero"; }
+.adm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .adm .two { grid-template-columns: 1fr; } }
+.adm .hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.adm .hbars li { display: grid; grid-template-columns: 9em 1fr 2.2em; gap: 10px; align-items: center; font-size: 15px; }
+.adm .hbars .lbl { color: hsl(210 8% 80%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm .hbars .track { height: 10px; background: hsl(210 15% 100% / .05); border-radius: 0 4px 4px 0; }
+.adm .hbars i { display: block; height: 100%; background: #3399ff; border-radius: 0 4px 4px 0; }
+.adm .hbars b { text-align: end; font-feature-settings: "zero", "tnum"; }
+.adm .wait { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+.adm .wait li { display: grid; gap: 2px; } .adm .wait a { color: #fff; text-decoration: none; font-weight: 600; } .adm .wait span { color: hsl(210 8% 62%); font-size: 14px; }

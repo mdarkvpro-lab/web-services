@@ -15,7 +15,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
   const err = e && e in t.errors ? t.errors[e as keyof typeof t.errors] : null;
   return (
     <main className="formpage">
-      <p><Link className="inline" href="/admin">← Demandes</Link></p>
+      <p><Link className="inline" href="/admin/demandes">← Demandes</Link></p>
       <h1>{r.name}</h1>
       {r.slug && <p className="sub"><a className="inline mono" href={`/s/${r.slug}`}>{r.slug}.{BRAND}</a></p>}
       {err && <p className="err" role="alert">{err}</p>}
