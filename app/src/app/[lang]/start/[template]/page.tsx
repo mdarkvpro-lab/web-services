@@ -1,14 +1,28 @@
 import { notFound, redirect } from "next/navigation";
-import { TEMPLATES, isTemplate, parseRequest, addRequest } from "@/lib/sites";
+import { TEMPLATES, isTemplate, parseRequest } from "@/lib/sites";
+import { getStore } from "@/server/store";
+import { clientIpHash, logError, LIMIT } from "@/server/guard";
 import { DICT, isLang } from "@/i18n/dict";
 
 async function submit(formData: FormData) {
   "use server";
   const lang = String(formData.get("lang"));
+  const back = (code: string) => redirect(`/${lang}/start/${encodeURIComponent(String(formData.get("template")))}?e=${code}`);
+  if (String(formData.get("website") ?? "") !== "") back("name");          // honeypot: bots fill every field
   const r = parseRequest(formData);
-  if (!r.ok) redirect(`/${lang}/start/${formData.get("template")}?e=${r.error}`);
-  const req = await addRequest(r.req);
-  redirect(`/${lang}/merci?id=${req.id}`);
+  if (!r.ok) back(r.error);
+  let id: string;
+  try {
+    const store = await getStore();
+    const ip = await clientIpHash();
+    if ((await store.countRecentByIp(ip, LIMIT.windowMs)) >= LIMIT.requests) back("limit");
+    id = (await store.addRequest((r as Extract<typeof r, { ok: true }>).req, ip)).id;
+  } catch (e) {
+    if (e && typeof e === "object" && "digest" in e) throw e;               // let redirect() through
+    await logError("submit", e);
+    back("server"); return;
+  }
+  redirect(`/${lang}/merci?id=${id}`);
 }
 
 export default async function Start({ params, searchParams }: { params: Promise<{ lang: string; template: string }>; searchParams: Promise<{ e?: string }> }) {
@@ -25,6 +39,7 @@ export default async function Start({ params, searchParams }: { params: Promise<
       <form action={submit}>
         <input type="hidden" name="template" value={template} />
         <input type="hidden" name="lang" value={lang} />
+        <div aria-hidden="true" className="hp"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <label>{t.name}<input name="name" required maxLength={60} /></label>
         <label>{t.tagline} <span className="hint">{t.taglineHint}</span><input name="tagline" maxLength={120} /></label>
         <label>{t.about}<textarea name="about" rows={4} maxLength={800} /></label>

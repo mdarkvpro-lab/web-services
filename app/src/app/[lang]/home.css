@@ -118,3 +118,4 @@
 .hm .err { background: hsl(210 60% 20%); color: #fff; padding: 12px 14px; border-radius: 12px; border-inline-start: 4px solid hsl(210 100% 60%); }
 .hm[dir="rtl"] { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
 .hm[dir="rtl"] h1, .hm[dir="rtl"] h2 { letter-spacing: 0; }
+.hm .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -14,7 +14,7 @@ type T = {
   end: { title: string; sub: string; cta: string };
   about: { title: string; lead: string; storyTitle: string; story: string[]; valuesTitle: string; values: [string, string][]; cta: string };
   form: { intro: string; name: string; tagline: string; taglineHint: string; about: string; services: string; servicesHint: string; phone: string; address: string; send: string;
-    errors: Record<"template" | "name" | "phone", string> };
+    errors: Record<"template" | "name" | "phone" | "limit" | "server", string> };
   merci: { title: string; hl: string; text: string; wa: string; waMsg: string };
   footer: { rights: string };
 };
@@ -44,7 +44,7 @@ export const DICT: Record<Lang, T> = {
       cta: "Commencer mon site" },
     form: { intro: "Remplissez ces informations. Nous construisons votre site et vous l'envoyons sur WhatsApp.", name: "Nom de votre activité", tagline: "Phrase courte", taglineHint: "ex : « La Omra en toute sérénité »",
       about: "À propos de votre activité", services: "Services", servicesHint: "un par ligne", phone: "Téléphone / WhatsApp", address: "Adresse", send: "Envoyer",
-      errors: { template: "Ce modèle n'existe pas.", name: "Écrivez le nom de votre activité.", phone: "Numéro invalide (ex : 0612345678)." } },
+      errors: { template: "Ce modèle n'existe pas.", name: "Écrivez le nom de votre activité.", phone: "Numéro invalide (ex : 0612345678).", limit: "Trop de demandes. Réessayez dans 10 minutes ou écrivez-nous sur WhatsApp.", server: "Un problème de notre côté. Réessayez, ou écrivez-nous sur WhatsApp." } },
     merci: { title: "Nous avons reçu", hl: "votre demande", text: "Nous vous envoyons votre site sur WhatsApp. Vous voulez ajouter quelque chose ? Écrivez-nous.", wa: "Écrire sur WhatsApp", waMsg: "Bonjour, j'ai envoyé une demande de site" },
     footer: { rights: "Tous droits réservés." },
   },
@@ -72,7 +72,7 @@ export const DICT: Record<Lang, T> = {
       cta: "ابدأ موقعي" },
     form: { intro: "املأ هذه المعلومات. نبني موقعك ونرسله لك على واتساب.", name: "اسم نشاطك", tagline: "جملة قصيرة", taglineHint: "مثال: «العمرة براحة وثقة»",
       about: "عن نشاطك", services: "الخدمات", servicesHint: "خدمة في كل سطر", phone: "الهاتف / واتساب", address: "العنوان", send: "إرسال",
-      errors: { template: "هذا النموذج غير موجود.", name: "اكتب اسم نشاطك.", phone: "رقم غير صحيح (مثال: 0612345678)." } },
+      errors: { template: "هذا النموذج غير موجود.", name: "اكتب اسم نشاطك.", phone: "رقم غير صحيح (مثال: 0612345678).", limit: "طلبات كثيرة. حاول بعد 10 دقائق أو راسلنا على واتساب.", server: "مشكل من جهتنا. حاول مرة أخرى أو راسلنا على واتساب." } },
     merci: { title: "توصلنا", hl: "بطلبك", text: "سنرسل لك موقعك على واتساب. تريد إضافة شيء؟ راسلنا.", wa: "راسلنا على واتساب", waMsg: "السلام، أرسلت طلب موقع" },
     footer: { rights: "جميع الحقوق محفوظة." },
   },
@@ -100,7 +100,7 @@ export const DICT: Record<Lang, T> = {
       cta: "Start my site" },
     form: { intro: "Fill in these details. We build your site and send it to you on WhatsApp.", name: "Business name", tagline: "Short tagline", taglineHint: "e.g. \"Umrah with peace of mind\"",
       about: "About your business", services: "Services", servicesHint: "one per line", phone: "Phone / WhatsApp", address: "Address", send: "Send",
-      errors: { template: "This template doesn't exist.", name: "Write your business name.", phone: "Invalid number (e.g. 0612345678)." } },
+      errors: { template: "This template doesn't exist.", name: "Write your business name.", phone: "Invalid number (e.g. 0612345678).", limit: "Too many requests. Try again in 10 minutes or message us on WhatsApp.", server: "Something went wrong on our side. Try again, or message us on WhatsApp." } },
     merci: { title: "We received", hl: "your request", text: "We'll send your site on WhatsApp. Want to add something? Message us.", wa: "Message us on WhatsApp", waMsg: "Hello, I sent a website request" },
     footer: { rights: "All rights reserved." },
   },

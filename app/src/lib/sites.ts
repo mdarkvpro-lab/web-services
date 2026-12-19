@@ -1,6 +1,4 @@
-// Test version: data lives in JSON files under data/. Supabase comes later.
-import { promises as fs } from "node:fs";
-import path from "node:path";
+// Pure rules shared by the public form, the admin and the tests. Storage is in src/server/.
 
 export const BRAND = "web.services"; // placeholder name
 export const CONTACT_WHATSAPP = process.env.CONTACT_WHATSAPP ?? "212600000000";
@@ -15,21 +13,8 @@ export const TEMPLATES: Record<TemplateId, { label: string; darija: string; hue:
 
 export type Request = {
   id: string; createdAt: string; template: TemplateId; name: string; tagline: string;
-  about: string; services: string[]; phone: string; address: string; status: "new" | "published"; slug?: string;
+  about: string; services: string[]; phone: string; address: string; status: "new" | "published" | "hidden"; slug?: string; ip?: string;
 };
-
-const DATA = path.join(process.cwd(), "data");
-const file = (n: string) => path.join(DATA, n);
-
-async function readAll(): Promise<Request[]> {
-  try { return JSON.parse(await fs.readFile(file("requests.json"), "utf8")); } catch { return []; }
-}
-async function writeAll(rs: Request[]) {
-  await fs.mkdir(DATA, { recursive: true });
-  const tmp = file("requests.json.tmp");
-  await fs.writeFile(tmp, JSON.stringify(rs, null, 2));
-  await fs.rename(tmp, file("requests.json"));
-}
 
 export function isTemplate(t: string): t is TemplateId { return t in TEMPLATES; }
 
@@ -47,7 +32,7 @@ export function normalisePhone(p: string): string | null {
 
 const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 
-export function parseRequest(f: FormData): { ok: true; req: Omit<Request, "id" | "createdAt" | "status"> } | { ok: false; error: "template" | "name" | "phone" } {
+export function parseRequest(f: FormData): { ok: true; req: Omit<Request, "id" | "createdAt" | "status" | "slug" | "ip"> } | { ok: false; error: "template" | "name" | "phone" } {
   const template = String(f.get("template"));
   if (!isTemplate(template)) return { ok: false, error: "template" };
   const name = clean(f.get("name"), 60);
@@ -59,23 +44,17 @@ export function parseRequest(f: FormData): { ok: true; req: Omit<Request, "id" |
     tagline: clean(f.get("tagline"), 120), about: clean(f.get("about"), 800), address: clean(f.get("address"), 160) } };
 }
 
-export async function addRequest(r: Omit<Request, "id" | "createdAt" | "status">): Promise<Request> {
-  const all = await readAll();
-  const req: Request = { ...r, id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "new" };
-  all.push(req); await writeAll(all); return req;
-}
-
-export async function listRequests() { return (await readAll()).reverse(); }
-
-export async function publish(id: string): Promise<string> {
-  const all = await readAll();
-  const r = all.find((x) => x.id === id);
-  if (!r) throw new Error("not found");
-  if (r.slug) return r.slug;
-  const base = slugify(r.name);
+export function uniqueSlug(base: string, taken: Set<string>): string {
   let slug = base, n = 2;
-  while (all.some((x) => x.slug === slug)) slug = `${base}-${n++}`;
-  r.slug = slug; r.status = "published"; await writeAll(all); return slug;
+  while (taken.has(slug)) slug = `${base}-${n++}`;
+  return slug;
 }
 
-export async function siteBySlug(slug: string) { return (await readAll()).find((r) => r.slug === slug) ?? null; }
+export type NewRequest = Omit<Request, "id" | "createdAt" | "status" | "slug" | "ip">;
+export type RequestPatch = Partial<Pick<Request, "name" | "tagline" | "about" | "services" | "phone" | "address" | "template">>;
+
+// Admin edits go through the same rules as the public form.
+export function parsePatch(f: FormData): { ok: true; patch: RequestPatch } | { ok: false; error: "template" | "name" | "phone" } {
+  const r = parseRequest(f);
+  return r.ok ? { ok: true, patch: r.req } : r;
+}

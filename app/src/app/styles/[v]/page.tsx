@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import "./styles.css";
+import "@/site/site.css";
 
 const SITE = {
   name: "Atlas Voyages", tagline: "Omra w Hajj b raha w thi9a, men Casablanca.",
