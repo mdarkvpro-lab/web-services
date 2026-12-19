@@ -1,7 +1,7 @@
 // Pure rules shared by the public form, the admin and the tests. Storage is in src/server/.
 
 export const BRAND = "web.services"; // placeholder name
-export const CONTACT_WHATSAPP = process.env.CONTACT_WHATSAPP ?? "212600000000";
+export const CONTACT_WHATSAPP = process.env.CONTACT_WHATSAPP ?? "212781990976";
 
 export type TemplateId = "agency" | "restaurant" | "clinic" | "shop";
 export const TEMPLATES: Record<TemplateId, { label: string; darija: string; hue: number; example: string }> = {
