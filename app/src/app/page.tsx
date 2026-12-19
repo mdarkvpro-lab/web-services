@@ -14,7 +14,7 @@ export default function Home() {
     <main className="hm">
       <div className="in">
         <nav><span className="logo">{BRAND}</span>
-          <div className="links"><a href="#models">Models</a><a href="#kifach">Kifach</a><a href={`https://wa.me/${CONTACT_WHATSAPP}`}>Contact</a></div>
+          <div className="links"><a href="#models">Models</a><a href="#khdma">Khdmatna</a><a href="#kifach">Kifach</a><a href={`https://wa.me/${CONTACT_WHATSAPP}`}>Contact</a></div>
           <Link className="btn w" href="#models">Bda daba</Link></nav>
 
         <section className="hero">
@@ -58,6 +58,24 @@ export default function Home() {
                   <div className="meta">{t.darija}<em>Bda →</em></div>
                 </Link>);
             })}
+          </div>
+        </section>
+
+        <section className="s" id="khdma">
+          <h2>Sites li khdemna 3lihom.</h2>
+          <p className="sub">Projets 7a9i9iyin, live daba.</p>
+          <div className="work">
+            <a className="wk big" href="https://goodfly.netlify.app/fr">
+              <div className="shots"><img src="/work/goodfly-pc.png" alt="GoodFly, page d'accueil sur ordinateur" width={1440} height={900} />
+                <img className="tel" src="/work/goodfly-tel.png" alt="GoodFly sur telephone" width={780} height={1688} /></div>
+              <div className="meta"><div><b>GoodFly</b><span>Agence de voyage · Rabat-Salé</span></div><em>Chouf site →</em></div>
+              <ul><li>Français w العربية</li><li>Demandes de réservation</li><li>Espace dyal l-agence</li><li>Bouton WhatsApp</li></ul>
+            </a>
+            <a className="wk" href="https://portfolio.51-170-139-128.sslip.io/">
+              <div className="shots"><img src="/work/portfolio-pc.png" alt="Portfolio mdarakvpro" width={1440} height={900} /></div>
+              <div className="meta"><div><b>mdarakvpro</b><span>Portfolio · développeur</span></div><em>Chouf site →</em></div>
+              <ul><li>Animation live</li><li>Projets w certifications</li><li>Testé f iPhone w Android</li></ul>
+            </a>
           </div>
         </section>
 

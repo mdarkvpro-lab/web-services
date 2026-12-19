@@ -65,3 +65,18 @@
 .hm .step b { display: block; font-size: 20px; margin: 10px 0 6px; letter-spacing: -.01em; } .hm .step p { color: hsl(210 8% 66%); margin: 0; font-size: 16px; }
 .hm .end { text-align: center; padding-block: 100px 120px; }
 .hm :focus-visible { outline: 3px solid hsl(210 100% 60%); outline-offset: 3px; }
+/* Our work */
+.hm .work { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .hm .work { grid-template-columns: 1fr; } }
+.hm .wk { color: inherit; text-decoration: none; background: hsl(210 15% 7%); border: 1px solid hsl(210 15% 100% / .1); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+.hm .wk:hover { border-color: hsl(210 100% 60% / .6); transform: translateY(-2px); }
+.hm .shots { position: relative; }
+.hm .shots img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.hm .shots img.tel { position: absolute; right: 14px; bottom: -18px; width: 22%; border-radius: 14px; border: 3px solid hsl(210 15% 7%); box-shadow: 0 12px 30px hsl(210 40% 2% / .6); }
+.hm .wk .meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 18px 8px 4px; }
+.hm .wk .meta b { display: block; font-size: 20px; letter-spacing: -.01em; }
+.hm .wk .meta span { font-size: 15px; color: hsl(210 8% 66%); }
+.hm .wk .meta em { font-style: normal; font-weight: 600; font-size: 15px; color: hsl(210 100% 65%); white-space: nowrap; }
+.hm .wk ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 8px 8px; margin: 0; }
+.hm .wk li { font-size: 14px; font-weight: 500; color: hsl(210 10% 82%); background: hsl(210 15% 100% / .07); border-radius: 999px; padding: 5px 11px; }
+.hm .wk.big .meta { padding-top: 34px; }
