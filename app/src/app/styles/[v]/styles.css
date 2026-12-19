@@ -1,0 +1,61 @@
+/* Three directions for the same agency site. Each uses one hue. */
+.sv { min-height: 100svh; overflow-x: hidden; }
+.sv .in { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.sv nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; gap: 12px; }
+.sv nav .links { display: flex; gap: 22px; } .sv nav .links a { color: inherit; text-decoration: none; font-weight: 500; }
+@media (max-width: 640px) { .sv nav .links { display: none; } }
+.sv .b { white-space: nowrap; display: inline-block; text-decoration: none; font-weight: 600; }
+.sv .hero { min-height: 0; background: none; display: block; }
+.sv .card { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.sv .svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
+/* A — Luxe: deep navy, serif, warm gold accent of the same hue family */
+.a { --h: 222; background: hsl(222 45% 11%); color: hsl(222 25% 92%); font-family: Georgia, "Times New Roman", serif; }
+.a .hero { padding-block: 13svh 15svh; max-width: none; padding-inline: max(22px, calc((100% - 996px) / 2)); background: linear-gradient(180deg, hsl(222 45% 11%) 0%, hsl(222 42% 14%) 40%, hsl(222 38% 17%) 75%, hsl(222 36% 18%) 100%); }
+.a .eyebrow { letter-spacing: .25em; text-transform: uppercase; font: 500 14px system-ui, sans-serif; color: hsl(222 40% 72%); }
+.a h1 { font-size: clamp(40px, 8vw, 76px); font-weight: 400; line-height: 1.04; margin: 18px 0; }
+.a h1 em { color: hsl(222 90% 78%); font-style: italic; }
+.a p { color: hsl(222 20% 78%); font-size: 18px; max-width: 34em; }
+.a .b { background: hsl(222 90% 78%); color: hsl(222 45% 11%); padding: 14px 26px; border-radius: 0; font-family: system-ui, sans-serif; box-shadow: 0 10px 30px hsl(222 60% 5% / .5); }
+.a .b.g { background: transparent; color: hsl(222 25% 92%); border: 1px solid hsl(222 30% 40%); box-shadow: none; }
+.a section.s { padding: 70px 0; border-top: 1px solid hsl(222 30% 22%); }
+.a h2 { font-weight: 400; font-size: 34px; margin: 0 0 28px; }
+.a .card { border-top: 1px solid hsl(222 60% 60%); padding: 20px 0; }
+.a .card b { font-size: 22px; font-weight: 400; display: block; margin-bottom: 6px; }
+.a .card span { font: 400 16px/1.5 system-ui, sans-serif; color: hsl(222 20% 72%); }
+
+/* B — Bold: bright, huge type, rounded blocks */
+.bb { --h: 18; background: hsl(18 100% 97%); color: hsl(18 40% 12%); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.bb .hero { padding-block: 8svh 10svh; }
+.bb .eyebrow { display: inline-block; background: hsl(18 95% 90%); color: hsl(18 80% 32%); padding: 6px 12px; border-radius: 99px; font-weight: 600; font-size: 15px; }
+.bb h1 { font-size: clamp(44px, 10vw, 96px); font-weight: 850; letter-spacing: -.035em; line-height: .98; margin: 20px 0; }
+.bb h1 em { font-style: normal; color: hsl(18 90% 50%); }
+.bb p { font-size: 19px; color: hsl(18 25% 30%); max-width: 32em; }
+.bb .b { background: hsl(18 90% 50%); color: #fff; padding: 16px 28px; border-radius: 99px; font-size: 17px; box-shadow: 0 10px 24px hsl(18 90% 40% / .3); }
+.bb .b.g { background: #fff; color: hsl(18 80% 32%); box-shadow: 0 2px 0 hsl(18 60% 85%); }
+.bb section.s { padding: 40px 0 60px; }
+.bb h2 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 22px; }
+.bb .card { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 1px 0 hsl(18 60% 88%); }
+.bb .card .n { font-weight: 800; font-size: 15px; color: hsl(18 90% 50%); font-feature-settings: "zero"; }
+.bb .card b { display: block; font-size: 24px; margin: 8px 0 6px; } .bb .card span { color: hsl(18 25% 34%); }
+.bb .band { background: hsl(18 90% 50%); color: #fff; border-radius: 28px; padding: 36px; margin-top: 40px; }
+.bb .band p { color: hsl(18 100% 95%); } .bb .band .b { background: #fff; color: hsl(18 85% 38%); box-shadow: 0 10px 24px hsl(18 90% 30% / .35); }
+
+/* C — Calm: warm paper, lots of space, quiet lines */
+.c { --h: 150; background: hsl(150 20% 97%); color: hsl(150 25% 16%); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.c .hero { padding-block: 12svh; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+@media (max-width: 760px) { .c .hero { grid-template-columns: 1fr; } }
+.c .eyebrow { font-size: 15px; font-weight: 500; color: hsl(150 30% 34%); }
+.c h1 { font-size: clamp(36px, 6.5vw, 62px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08; margin: 14px 0 0; }
+.c h1 em { font-style: normal; color: hsl(150 45% 32%); }
+.c p { font-size: 18px; color: hsl(150 15% 34%); }
+.c .b { background: hsl(150 45% 28%); color: #fff; padding: 13px 22px; border-radius: 8px; }
+.c .b.g { background: transparent; color: hsl(150 45% 26%); text-decoration: underline; text-underline-offset: 4px; padding: 13px 8px; }
+.c .panel { background: hsl(150 30% 92%); border-radius: 18px; padding: 24px; }
+.c section.s { padding: 56px 0; border-top: 1px solid hsl(150 18% 86%); }
+.c h2 { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: hsl(150 30% 34%); margin: 0 0 24px; }
+.c .card b { display: block; font-size: 21px; font-weight: 600; margin-bottom: 6px; } .c .card span { color: hsl(150 15% 36%); }
+.sv :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.pick { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; padding: 10px; background: hsl(0 0% 100% / .92); border-bottom: 1px solid hsl(0 0% 88%); font: 500 15px system-ui, sans-serif; }
+.pick a { color: hsl(222 40% 20%); padding: 6px 14px; border-radius: 99px; text-decoration: none; white-space: nowrap; }
+.pick a.on { background: hsl(222 40% 20%); color: #fff; }
